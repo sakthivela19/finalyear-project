@@ -1,0 +1,342 @@
+{
+  "info": {
+    "_postman_id": "92dc5296-seva-setu-api-collection-2026",
+    "name": "SevaSetu — AI & Blockchain Government Scheme Recommendation API",
+    "description": "Complete Postman API Collection for testing SevaSetu GovTech Backend APIs including Authentication (Aadhaar OTP), Socio-Economic Profile, Multi-Department Verifications, Scikit-Learn AI Scheme Recommendations, Scheme Management, and Solidity/Ganache Blockchain Ledger Explorer.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 System Health & Diagnostics",
+      "item": [
+        {
+          "name": "Health Check Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Authentication & Aadhaar Identity",
+      "item": [
+        {
+          "name": "Simulate UIDAI Aadhaar OTP Dispatch",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"aadhaarNumber\": \"567812349012\",\n  \"mobileNumber\": \"9876543210\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/send-aadhaar-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "send-aadhaar-otp"]
+            }
+          }
+        },
+        {
+          "name": "Verify UIDAI Aadhaar OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"aadhaarNumber\": \"567812349012\",\n  \"otp\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/verify-aadhaar-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "verify-aadhaar-otp"]
+            }
+          }
+        },
+        {
+          "name": "Citizen Registration (Blockchain Anchored)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.environment.set('authToken', jsonData.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sakthivel Aruchamy\",\n  \"username\": \"sakthivel_01\",\n  \"email\": \"sakthi@example.com\",\n  \"password\": \"Password@123\",\n  \"confirmPassword\": \"Password@123\",\n  \"dob\": \"2001-08-15\",\n  \"mobileNumber\": \"9876543210\",\n  \"aadhaarNumber\": \"567812349012\",\n  \"gender\": \"Male\",\n  \"annualIncome\": 180000,\n  \"occupation\": \"Farmer\",\n  \"landOwnership\": true,\n  \"educationLevel\": \"Secondary School (10th)\",\n  \"state\": \"Tamil Nadu\",\n  \"district\": \"Coimbatore\",\n  \"pincode\": \"641001\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Citizen Login (Blockchain Cryptographic Proof)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.environment.set('authToken', jsonData.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"sakthivel_01\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current Authenticated Citizen Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Multi-Department Profile Verification",
+      "item": [
+        {
+          "name": "Get Verification Status (5 Departments)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/verification/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "verification", "status"]
+            }
+          }
+        },
+        {
+          "name": "Cross-Verify All Departments & Anchor to Blockchain",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/verification/verify-all",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "verification", "verify-all"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Scikit-Learn AI Scheme Recommendations",
+      "item": [
+        {
+          "name": "Get AI Scheme Recommendations for Citizen Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/recommend",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "recommend"]
+            }
+          }
+        },
+        {
+          "name": "Predict Schemes for Custom Demographic Vector (What-If)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 29,\n  \"annualIncome\": 140000,\n  \"occupation\": \"Farmer\",\n  \"landOwnership\": true,\n  \"landAreaAcres\": 3.0,\n  \"gender\": \"Male\",\n  \"category\": \"OBC\",\n  \"state\": \"Tamil Nadu\",\n  \"educationLevel\": \"Secondary School (10th)\",\n  \"residentialArea\": \"Rural\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/predict",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "predict"]
+            }
+          }
+        },
+        {
+          "name": "Get AI Model Metadata & Evaluation Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/metadata",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "metadata"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Government Schemes Catalog",
+      "item": [
+        {
+          "name": "List All Active Schemes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/schemes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schemes"]
+            }
+          }
+        },
+        {
+          "name": "Get Rule-Based Eligible Schemes for Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schemes/eligible/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schemes", "eligible", "me"]
+            }
+          }
+        },
+        {
+          "name": "Filter Schemes by Category & Benefit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/schemes?category=Agriculture&benefitType=Direct+Cash+Transfer",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schemes"],
+              "query": [
+                { "key": "category", "value": "Agriculture" },
+                { "key": "benefitType", "value": "Direct Cash Transfer" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Applications Management",
+      "item": [
+        {
+          "name": "Submit Scheme Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemeId\": \"{{sampleSchemeId}}\",\n  \"submissionNotes\": \"Submitted via online citizen portal with Aadhaar UIDAI verification proof.\",\n  \"aiMatchScore\": 95\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/applications",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "applications"]
+            }
+          }
+        },
+        {
+          "name": "Get My Submitted Applications",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/applications/my",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "applications", "my"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Blockchain Ledger & Cryptographic Audits",
+      "item": [
+        {
+          "name": "Get Ganache Ledger & Block Explorer Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/blockchain/ledger",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "blockchain", "ledger"]
+            }
+          }
+        },
+        {
+          "name": "Get Citizen Identity Audit Proof",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/blockchain/audit/sakthivel_01",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "blockchain", "audit", "sakthivel_01"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "nomicfoundation.hardhat-solidity",
+    "rangav.vscode-thunder-client"
+  ]
+}

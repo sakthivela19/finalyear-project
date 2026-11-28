@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Launch Backend Server",
+      "skipFiles": ["<node_internals>/**"],
+      "program": "${workspaceFolder}/backend/server.js",
+      "cwd": "${workspaceFolder}/backend",
+      "env": {
+        "PORT": "5000",
+        "NODE_ENV": "development"
+      }
+    },
+    {
+      "type": "python",
+      "request": "launch",
+      "name": "Train Scikit-Learn Model",
+      "program": "${workspaceFolder}/ai/scripts/train_model.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/ai/scripts"
+    },
+    {
+      "type": "python",
+      "request": "launch",
+      "name": "Run AI Prediction Test",
+      "program": "${workspaceFolder}/ai/scripts/predict.py",
+      "args": ["--test"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/ai/scripts"
+    }
+  ]
+}

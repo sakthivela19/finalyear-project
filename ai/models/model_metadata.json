@@ -1,0 +1,411 @@
+{
+  "model_type": "Scikit-Learn MultiOutputClassifier(RandomForestClassifier) \u2014 OrdinalEncoder + Passthrough Preprocessing",
+  "version": "4.0.0",
+  "training_config": {
+    "n_estimators": 500,
+    "max_depth": "None (unlimited)",
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample",
+    "preprocessor": "OrdinalEncoder + passthrough (tree-optimized)"
+  },
+  "total_dataset_records": 20000,
+  "training_samples": 16000,
+  "test_samples": 4000,
+  "n_estimators": 500,
+  "scheme_codes": [
+    "PM-KISAN",
+    "PMMY-MUDRA",
+    "POST-MATRIC-SCHOLARSHIP",
+    "PM-AB-PMJAY",
+    "STANDUP-INDIA-WOMEN",
+    "PMAY-GRAMIN",
+    "PM-SVANIDHI",
+    "PM-DIVYANG-PENSION",
+    "PMKVY-SKILL",
+    "TN-MOOVALUR-PUDHUMAI",
+    "PM-KUSUM-SOLAR",
+    "NAPS-APPRENTICE",
+    "PM-MATRU-VANDANA",
+    "TN-KALAIGNAR-MAGALIR-URIMAI",
+    "ATAL-PENSION-YOJANA",
+    "PM-VISHWAKARMA",
+    "PM-E-DRIVE",
+    "NATIONAL-OVERSEAS-SCHOLARSHIP",
+    "PMFBY-CROP-INSURANCE",
+    "KCC-FARM-CREDIT",
+    "SOIL-HEALTH-CARD",
+    "PMMSY-FISHERIES",
+    "PRAGATI-SCHOLARSHIP-GIRLS",
+    "SAKSHAM-SCHOLARSHIP-PWD",
+    "CENTRAL-SECTOR-SCHOLARSHIP",
+    "BEGUM-HAZRAT-MAHAL",
+    "PM-USHA-HIGHER-ED",
+    "SUKANYA-SAMRIDDHI",
+    "PM-UJJWALA-2",
+    "MAHILA-SAMMAN-SAVINGS",
+    "MISSION-VATSALYA",
+    "PM-JANAUSHADHI",
+    "NIKSHAY-POSHAN-YOJANA",
+    "MISSION-INDRA-DHANUSH",
+    "PMEGP-SUBSIDY-LOAN",
+    "CREDIT-GUARANTEE-CGTMSE",
+    "STARTUP-INDIA-SEED-FUND",
+    "PMAY-URBAN-2",
+    "IGNOAPS-ELDERLY-PENSION",
+    "IGNWPS-WIDOW-PENSION",
+    "PM-SURAJ-PORTAL",
+    "JAL-JEEVAN-MISSION",
+    "MGNREGA-JOB-GUARANTEE",
+    "E-SHRAM-WELFARE",
+    "PM-SYM-PENSION",
+    "PMSBY-ACCIDENT-INSURANCE",
+    "PMJJBY-LIFE-INSURANCE",
+    "TN-CHIEF-MINISTER-HEALTH",
+    "PM-KRISHI-SINCHAYEE",
+    "SUB-MISSION-AGRI-MECHANIZATION"
+  ],
+  "numeric_features": [
+    "age",
+    "annual_income",
+    "land_area_acres",
+    "land_ownership",
+    "disability_status",
+    "disability_percentage"
+  ],
+  "categorical_features": [
+    "gender",
+    "social_category",
+    "occupation",
+    "education_level",
+    "residential_area",
+    "rto_vehicle_type",
+    "state"
+  ],
+  "metrics": {
+    "mean_scheme_accuracy": 99.96,
+    "exact_match_accuracy": 98.17,
+    "hamming_loss": 0.0004,
+    "micro_f1": 0.9991,
+    "macro_f1": 0.973,
+    "weighted_f1": 0.999
+  },
+  "feature_importance_weights": {
+    "occupation": 27.6,
+    "age": 18.57,
+    "annual_income": 11.83,
+    "gender": 8.25,
+    "residential_area": 6.28,
+    "land_area_acres": 5.33,
+    "education_level": 5.11,
+    "rto_vehicle_type": 2.96,
+    "social_category": 2.51,
+    "land_ownership": 2.47,
+    "disability_percentage": 1.82,
+    "state": 1.66,
+    "disability_status": 1.61
+  },
+  "per_scheme_metrics": {
+    "PM-KISAN": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PMMY-MUDRA": {
+      "accuracy": 100.0,
+      "precision": 0.999,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "POST-MATRIC-SCHOLARSHIP": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PM-AB-PMJAY": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "STANDUP-INDIA-WOMEN": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.995,
+      "f1_score": 0.997
+    },
+    "PMAY-GRAMIN": {
+      "accuracy": 99.9,
+      "precision": 0.998,
+      "recall": 1.0,
+      "f1_score": 0.999
+    },
+    "PM-SVANIDHI": {
+      "accuracy": 99.9,
+      "precision": 1.0,
+      "recall": 0.994,
+      "f1_score": 0.997
+    },
+    "PM-DIVYANG-PENSION": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PMKVY-SKILL": {
+      "accuracy": 99.9,
+      "precision": 1.0,
+      "recall": 0.996,
+      "f1_score": 0.998
+    },
+    "TN-MOOVALUR-PUDHUMAI": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PM-KUSUM-SOLAR": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.997,
+      "f1_score": 0.999
+    },
+    "NAPS-APPRENTICE": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PM-MATRU-VANDANA": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "TN-KALAIGNAR-MAGALIR-URIMAI": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1_score": 0.999
+    },
+    "ATAL-PENSION-YOJANA": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.999,
+      "f1_score": 1.0
+    },
+    "PM-VISHWAKARMA": {
+      "accuracy": 100.0,
+      "precision": 0.999,
+      "recall": 0.999,
+      "f1_score": 0.999
+    },
+    "PM-E-DRIVE": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "NATIONAL-OVERSEAS-SCHOLARSHIP": {
+      "accuracy": 99.3,
+      "precision": 1.0,
+      "recall": 0.786,
+      "f1_score": 0.88
+    },
+    "PMFBY-CROP-INSURANCE": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "KCC-FARM-CREDIT": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "SOIL-HEALTH-CARD": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PMMSY-FISHERIES": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PRAGATI-SCHOLARSHIP-GIRLS": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.986,
+      "f1_score": 0.993
+    },
+    "SAKSHAM-SCHOLARSHIP-PWD": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.933,
+      "f1_score": 0.966
+    },
+    "CENTRAL-SECTOR-SCHOLARSHIP": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1_score": 0.999
+    },
+    "BEGUM-HAZRAT-MAHAL": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1_score": 0.857
+    },
+    "PM-USHA-HIGHER-ED": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.994,
+      "f1_score": 0.997
+    },
+    "SUKANYA-SAMRIDDHI": {
+      "accuracy": 100.0,
+      "precision": 0,
+      "recall": 0,
+      "f1_score": 0
+    },
+    "PM-UJJWALA-2": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "MAHILA-SAMMAN-SAVINGS": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "MISSION-VATSALYA": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PM-JANAUSHADHI": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "NIKSHAY-POSHAN-YOJANA": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "MISSION-INDRA-DHANUSH": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PMEGP-SUBSIDY-LOAN": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.999,
+      "f1_score": 1.0
+    },
+    "CREDIT-GUARANTEE-CGTMSE": {
+      "accuracy": 99.9,
+      "precision": 0.995,
+      "recall": 1.0,
+      "f1_score": 0.998
+    },
+    "STARTUP-INDIA-SEED-FUND": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PMAY-URBAN-2": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "IGNOAPS-ELDERLY-PENSION": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.988,
+      "f1_score": 0.994
+    },
+    "IGNWPS-WIDOW-PENSION": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PM-SURAJ-PORTAL": {
+      "accuracy": 99.8,
+      "precision": 1.0,
+      "recall": 0.988,
+      "f1_score": 0.994
+    },
+    "JAL-JEEVAN-MISSION": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "MGNREGA-JOB-GUARANTEE": {
+      "accuracy": 100.0,
+      "precision": 0.999,
+      "recall": 1.0,
+      "f1_score": 0.999
+    },
+    "E-SHRAM-WELFARE": {
+      "accuracy": 99.8,
+      "precision": 1.0,
+      "recall": 0.995,
+      "f1_score": 0.997
+    },
+    "PM-SYM-PENSION": {
+      "accuracy": 99.8,
+      "precision": 1.0,
+      "recall": 0.99,
+      "f1_score": 0.995
+    },
+    "PMSBY-ACCIDENT-INSURANCE": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PMJJBY-LIFE-INSURANCE": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "TN-CHIEF-MINISTER-HEALTH": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "PM-KRISHI-SINCHAYEE": {
+      "accuracy": 100.0,
+      "precision": 1.0,
+      "recall": 0.997,
+      "f1_score": 0.999
+    },
+    "SUB-MISSION-AGRI-MECHANIZATION": {
+      "accuracy": 100.0,
+      "precision": 0.992,
+      "recall": 1.0,
+      "f1_score": 0.996
+    }
+  }
+}
