@@ -1,6 +1,6 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
-const { handleSathiChat } = require('../controllers/sathiController');
+const { handleArivuChat, handleSathiChat } = require('../controllers/arivuController');
 
 function mockRes() {
   const res = {

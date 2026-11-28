@@ -7,7 +7,7 @@ import { SavedSchemesProvider } from './context/SavedSchemesContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
-import SathiAssistant from './components/SathiAssistant';
+import ArivuAssistant from './components/ArivuAssistant';
 import ErrorBoundary from './components/ErrorBoundary';
 
 // Pages
@@ -118,7 +118,7 @@ function App() {
             </main>
 
               <Footer />
-              <SathiAssistant />
+              <ArivuAssistant />
             </div>
           </Router>
         </SavedSchemesProvider>

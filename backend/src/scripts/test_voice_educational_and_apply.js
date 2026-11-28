@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const Scheme = require('../models/Scheme');
 const User = require('../models/User');
 const Application = require('../models/Application');
-const { handleSathiChat } = require('../controllers/sathiController');
+const { handleArivuChat, handleSathiChat } = require('../controllers/arivuController');
 
 function mockRes() {
   const res = {

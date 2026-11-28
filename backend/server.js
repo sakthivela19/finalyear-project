@@ -42,6 +42,7 @@ app.use('/api/ai', require('./src/routes/aiRoutes'));
 app.use('/api/verification', require('./src/routes/verificationRoutes'));
 app.use('/api/blockchain', require('./src/routes/blockchainRoutes'));
 app.use('/api/tts', require('./src/routes/ttsRoutes'));
+app.use('/api/arivu', require('./src/routes/arivuRoutes'));
 app.use('/api/sathi', require('./src/routes/sathiRoutes'));
 app.use('/api/notifications', require('./src/routes/notificationRoutes'));
 
