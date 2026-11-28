@@ -146,11 +146,58 @@ node blockchain/scripts/deploy.js
 
 ---
 
+## 🤖 ARIVU AI (அறிவு AI) — Bilingual Voice & Governance Assistant
+
+SevaSetu includes an intelligent, bilingual (**English & Tamil**) AI Assistant specialized across two operational modes:
+
+### 1. Citizen Portal Mode (`role: 'citizen'`)
+* **Personalized Scheme Navigator**: Tailors recommendations to the citizen's category (Farmer, Student, Artisan/Weaver, PwD, Senior Citizen).
+* **Category-Conditional Document Rules**: Informs citizens why specific certificates are required or exempted (e.g., Land Patta is mandatory for farmers applying for PM-KISAN, but strictly exempted for students and artisans).
+* **Direct Voice Application**: Citizens can command *"Apply 1"*, *"Scheme 1"*, or *"Apply for PM-Kisan"* to submit official applications directly with voice recognition.
+* **Ineligibility Diagnostics**: Explains rejection causes (e.g., income ceiling exceeded, expired income certificate, or missing educational merit cutoff).
+
+### 2. Admin Portal Mode (`role: 'admin'`)
+* **Executive Governance Copilot**: Acts as an operational copilot for Chief Administrators and Revenue Officers.
+* **Strict Citizen Entitlement Isolation**: Administrators are barred from receiving personal welfare cards (`matchedSchemes = []`); personal scheme inquiries trigger administrative notices.
+* **Live Demographics Telemetry**: Answers statistical inquiries with live database counts across Farmers, Students, Artisans, and pending applications.
+* **Workflow Navigation**: Directs administrators to pending applications (`/admin?tab=applications`), the certificate verification hub (`/admin?tab=certificates`), scheme manager (`/admin?tab=schemes`), and cryptographic audit ledgers (`/admin?tab=tamper`).
+
+---
+
+## 📄 Category-Conditional Certificate Verification & Anti-Forgery Protection
+
+To prevent fraudulent claims while maintaining seamless citizen access, SevaSetu enforces strict category-conditional validation:
+
+| Citizen Category | Mandatory Certificates | Exempted Certificates | Validation Standards |
+|---|---|---|---|
+| **🌾 Farmer** | e-Land Records & Patta/Chitta, Income Certificate | College Student ID, Higher Education Marksheet | Landholding area verified against State Land Registry; 1-year income validity ceiling. |
+| **🎓 Student** | College Student ID Card, Semester Marksheet, Income Certificate | e-Land Patta / Chitta | Active enrollment bona fide proof; merit cutoff check ($\ge$ 60% or 70%). |
+| **🧵 Artisan / Weaver** | Artisan / Handloom Board ID, Income Certificate | e-Land Patta, College Student ID, Marksheets | Direct access to Mudra and handloom grants without land requirements. |
+| **♿ Person with Disability**| UDID / Swavlamban Disability Certificate | e-Land Patta, Student IDs (unless studying) | $\ge$ 40% certified disability standard. |
+
+### 🔐 Aadhaar Anti-Forgery Protection & Registry Matching
+* Every certificate number submitted is cryptographically validated against the citizen's verified **Aadhaar Number**.
+* Attempting to claim another citizen's certificate triggers a `REGISTRY_AADHAAR_MISMATCH` block.
+* Unrecognized certificate numbers without proof documents are rejected; certificates submitted with genuine proof URLs enter the `MANUAL_PENDING` queue for revenue officer review.
+* Income certificates issued more than 365 days ago are automatically flagged as **EXPIRED**.
+
+---
+
+## 🔒 Portal Role Isolation & Security
+
+* **Strict Boundary Enforcement**: Citizen credentials attempting to access the Administrative Dashboard receive an immediate `403 UNAUTHORIZED_PORTAL_ACCESS` error.
+* **Admin Redirect Guard**: Administrator credentials attempting to access citizen-specific application tabs are safely directed to their dedicated governance console.
+* **Zero PII on Blockchain**: Raw Aadhaar numbers, phone numbers, and plaintext credentials are never written to the public ledger. Only irreversible SHA-256 and Keccak256 commitment proofs are notarized to Solidity smart contracts.
+
+---
+
 ## 📡 REST API Reference
 
 | Endpoint | Method | Description |
 |---|---|---|
 | `/api/health` | `GET` | System health check & gateway status |
+| `/api/arivu/chat` | `POST` | Bilingual ARIVU AI Conversational & Voice Assistant (`sender: 'ARIVU'`) |
+| `/api/sathi/chat` | `POST` | Backward-compatible alias forwarding to ARIVU AI |
 | `/api/auth/send-aadhaar-otp` | `POST` | Simulate UIDAI Aadhaar OTP dispatch |
 | `/api/auth/verify-aadhaar-otp` | `POST` | Verify UIDAI Aadhaar 6-digit OTP |
 | `/api/auth/register` | `POST` | Register citizen with on-chain identity commitment |
@@ -158,7 +205,11 @@ node blockchain/scripts/deploy.js
 | `/api/auth/me` | `GET` | Get authenticated citizen profile & completeness |
 | `/api/profile` | `GET` / `PUT` | View and update demographic parameters |
 | `/api/verification/status` | `GET` | Multi-department verification status (5 departments) |
-| `/api/verification/verify-all` | `POST` | Cross-verify all credentials & anchor proofs on blockchain |
+| `/api/verification/tailored-samples` | `GET` | Dynamic individual-tailored registry samples (Fits Requirement vs Expired) |
+| `/api/verification/authenticate-land` | `POST` | e-Land Patta verification against state registry with Aadhaar cross-check |
+| `/api/verification/authenticate-student` | `POST` | College Student ID active enrollment verification |
+| `/api/verification/authenticate-marksheet` | `POST` | Higher education marksheet merit verification (60%/70% cutoff) |
+| `/api/verification/authenticate-disability`| `POST` | UDID disability percentage validation |
 | `/api/ai/recommend` | `GET` | Scikit-learn AI scheme recommendations for citizen profile |
 | `/api/ai/predict` | `POST` | "What-If" demographic vector predictor |
 | `/api/ai/metadata` | `GET` | AI Model architecture & evaluation metrics |
@@ -167,6 +218,21 @@ node blockchain/scripts/deploy.js
 | `/api/applications` | `POST` / `GET` | Submit scheme application & view application history |
 | `/api/blockchain/ledger` | `GET` | Ganache block explorer & ledger summary |
 | `/api/blockchain/audit/:username`| `GET` | Query on-chain cryptographic commitment proof |
+| `/api/admin/*` | `*` | Chief Administrator routes (schemes, applications, certifications, tamper) |
+
+---
+
+## 🧪 Comprehensive Automated Test Suites
+
+Run the built-in end-to-end automated test suites:
+
+```bash
+# 1. Run End-to-End Verification, Gatekeeper & Role Isolation Test (32 Assertions)
+node backend/test_features.js
+
+# 2. Run ARIVU AI Role-Based Intelligence & Rebranding Test (16 Assertions)
+node backend/test_arivu_ai.js
+```
 
 ---
 
